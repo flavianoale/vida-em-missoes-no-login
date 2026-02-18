@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>Vida em Missões</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="crest" title="Vida em Missões">✠</div>
+      <div>
+        <div class="title">Vida em Missões</div>
+        <div class="subtitle">2.0 • offline • sem login</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost" id="btnQuickDone" title="Concluir todas as missões de hoje (teste)">✓</button>
+      <button class="btn" id="btnReset" title="Reset local (cuidado)">Reset</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card hero" id="hero">
+      <div class="hero-left">
+        <div class="row">
+          <div class="kpi">
+            <div class="kpi-label">Hoje</div>
+            <div class="kpi-value"><span id="todayDone">0</span>/<span id="todayTotal">5</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Streak</div>
+            <div class="kpi-value"><span id="streak">0</span> <span aria-hidden="true">🔥</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Rank</div>
+            <div class="kpi-value" id="rank">C</div>
+          </div>
+        </div>
+
+        <div class="bar">
+          <div class="bar-fill" id="xpBar"></div>
+        </div>
+        <div class="bar-meta">
+          <span id="xpText">0 XP</span>
+          <span id="levelText">Nível 1</span>
+        </div>
+
+        <div class="row small">
+          <div class="pill">Semana: <b id="weekDone">0</b>/<span id="weekTotal">35</span></div>
+          <div class="pill">Boss: <b id="bossName">7 dias limpo</b> • <b id="bossProg">0</b>/<b id="bossGoal">7</b></div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="portrait">
+          <img id="jesusImg" alt="Imagem" />
+          <div class="portrait-overlay">
+            <div class="portrait-title">“Disciplina é liberdade.”</div>
+            <div class="portrait-sub">Você vence no simples, todo dia.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="nav" id="nav">
+      <button class="navbtn active" data-tab="home">🏠 <span>Hoje</span></button>
+      <button class="navbtn" data-tab="workout">💪 <span>Treino</span></button>
+      <button class="navbtn" data-tab="study">🧠 <span>Estudo</span></button>
+      <button class="navbtn" data-tab="diet">🍽️ <span>Dieta</span></button>
+      <button class="navbtn" data-tab="map">🗺️ <span>Mapa</span></button>
+      <button class="navbtn" data-tab="config">⚙️ <span>Config</span></button>
+    </nav>
+
+    <section class="card" id="tab-home">
+      <h2>Missões de Hoje</h2>
+      <div class="list" id="missions"></div>
+
+      <div class="split">
+        <div class="subcard">
+          <h3>Registro rápido</h3>
+          <div class="grid2">
+            <button class="btn" id="btnMarkStudy">+ 50 min estudo</button>
+            <button class="btn" id="btnAddWorkout">+ treino (log)</button>
+            <button class="btn" id="btnAddMeal">+ refeição (kcal)</button>
+            <button class="btn ghost" id="btnNewDay">Virar o dia</button>
+          </div>
+          <p class="hint">Dica: isso aqui é “jogo”. Seu trabalho é só apertar botões e cumprir na vida real.</p>
+        </div>
+
+        <div class="subcard">
+          <h3>Leitura</h3>
+          <div class="row">
+            <input class="input" type="number" min="0" step="1" id="readingPages" placeholder="Páginas hoje" />
+            <button class="btn" id="btnSaveReading">Salvar</button>
+          </div>
+          <div class="tiny" id="readingInfo"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card hidden" id="tab-workout">
+      <h2>Treino</h2>
+      <div class="subcard">
+        <div class="row wrap">
+          <label class="tiny">Músculo</label>
+          <select class="input" id="muscle"></select>
+          <label class="tiny">Exercício</label>
+          <input class="input" id="exercise" placeholder="Ex: Supino reto" />
+        </div>
+        <div class="row wrap">
+          <input class="input" type="number" id="sets" min="1" step="1" placeholder="Séries" />
+          <input class="input" type="number" id="reps" min="1" step="1" placeholder="Reps" />
+          <input class="input" type="number" id="weight" min="0" step="0.5" placeholder="Carga (kg)" />
+          <button class="btn" id="btnSaveSet">Salvar set</button>
+        </div>
+        <div class="tiny" id="workoutTip"></div>
+      </div>
+
+      <div class="subcard">
+        <h3>Últimos registros</h3>
+        <div class="table" id="workoutTable"></div>
+      </div>
+    </section>
+
+    <section class="card hidden" id="tab-study">
+      <h2>Estudo</h2>
+      <div class="subcard">
+        <div class="row wrap">
+          <input class="input" id="topic" placeholder="Tema (ex: Cálculo I, Genética...)" />
+          <input class="input" type="number" id="minutes" min="5" step="5" placeholder="Minutos" />
+          <button class="btn" id="btnSaveStudy">Salvar bloco</button>
+        </div>
+        <div class="tiny">Regra: 1 bloco por dia mínimo. Se falhar, o streak cai. Simples.</div>
+      </div>
+      <div class="subcard">
+        <h3>Últimos blocos</h3>
+        <div class="table" id="studyTable"></div>
+      </div>
+    </section>
+
+    <section class="card hidden" id="tab-diet">
+      <h2>Dieta</h2>
+      <div class="subcard">
+        <div class="row wrap">
+          <input class="input" type="number" id="kcal" min="0" step="10" placeholder="Calorias (kcal)" />
+          <input class="input" type="number" id="p" min="0" step="1" placeholder="Proteína (g)" />
+          <input class="input" type="number" id="c" min="0" step="1" placeholder="Carbo (g)" />
+          <input class="input" type="number" id="f" min="0" step="1" placeholder="Gordura (g)" />
+          <button class="btn" id="btnSaveDiet">Salvar</button>
+        </div>
+        <div class="bar">
+          <div class="bar-fill" id="dietBar"></div>
+        </div>
+        <div class="bar-meta">
+          <span id="dietText">0 / 0 kcal</span>
+          <span id="macroText">P0 C0 G0</span>
+        </div>
+      </div>
+      <div class="subcard">
+        <h3>Últimos dias</h3>
+        <div class="table" id="dietTable"></div>
+      </div>
+    </section>
+
+    <section class="card hidden" id="tab-map">
+      <h2>Mapa de Progressão</h2>
+      <div class="map" id="map"></div>
+      <p class="hint">Suba de rank acumulando XP com consistência. Perde XP quando falha no básico.</p>
+    </section>
+
+    <section class="card hidden" id="tab-config">
+      <h2>Config</h2>
+
+      <div class="subcard">
+        <h3>Metas (ajuste tipo planilha)</h3>
+        <div class="grid3">
+          <div>
+            <div class="tiny">Meta kcal/dia</div>
+            <input class="input" type="number" id="cfgKcal" min="0" step="10" />
+          </div>
+          <div>
+            <div class="tiny">Meta proteína (g)</div>
+            <input class="input" type="number" id="cfgP" min="0" step="1" />
+          </div>
+          <div>
+            <div class="tiny">Meta carbo (g)</div>
+            <input class="input" type="number" id="cfgC" min="0" step="1" />
+          </div>
+          <div>
+            <div class="tiny">Meta gordura (g)</div>
+            <input class="input" type="number" id="cfgF" min="0" step="1" />
+          </div>
+          <div>
+            <div class="tiny">Hora de acordar (só referência)</div>
+            <input class="input" type="time" id="cfgWake" />
+          </div>
+          <div>
+            <div class="tiny">Volume música</div>
+            <input class="input" type="range" id="cfgVol" min="0" max="1" step="0.01" />
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn" id="btnSaveCfg">Salvar config</button>
+          <button class="btn ghost" id="btnExport">Exportar</button>
+          <button class="btn ghost" id="btnImport">Importar</button>
+          <input type="file" id="importFile" class="hidden" accept="application/json" />
+        </div>
+        <p class="hint">Abrir sozinho no horário não existe em web/PWA. O máximo é notificação (e no iPhone é limitado). Aqui a “hora” é pra você se comprometer.</p>
+      </div>
+
+      <div class="subcard">
+        <h3>Música de fundo (1 faixa)</h3>
+        <div class="row wrap">
+          <input type="file" id="musicFile" class="input" accept="audio/*" />
+          <button class="btn" id="btnMusicOn">Play</button>
+          <button class="btn ghost" id="btnMusicOff">Stop</button>
+        </div>
+        <p class="hint">Dica: use um arquivo leve. Se for gigante, pode pesar no armazenamento do navegador.</p>
+      </div>
+
+      <div class="subcard">
+        <h3>Imagem (sua “cara”)</h3>
+        <div class="row wrap">
+          <input type="file" id="imgFile" class="input" accept="image/*" />
+          <button class="btn" id="btnClearImg">Remover</button>
+        </div>
+        <p class="hint">Coloca uma imagem de Jesus que te puxa pro alto. Fica salva só no seu aparelho.</p>
+      </div>
+
+      <div class="subcard">
+        <h3>Sobre</h3>
+        <p class="hint">Sem login. Sem nuvem. Sem enrolação. Você + consistência.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span id="statusLine">Pronto.</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(()=>{});
+    }
+  </script>
+</body>
+</html>
